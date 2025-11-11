@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กายภาพบำบัดแขน</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>แผงควบคุมค้าบอ้วน</h1>
+            <p class="subtitle">ควบคุมหุ่นยนต์กายภาพบำบัดแขน</p>
+        </header>
+
+        <!-- Servo Control -->
+        <section class="control-section">
+            <h2>🕹️ ควบคุม Servo</h2>
+            <div class="servo-controls">
+                <div class="control-group">
+                    <label for="angle-slider">
+                        <span class="icon">📐</span>
+                        องศา (Angle)
+                        <span class="value-display" id="angle-value">90°</span>
+                    </label>
+                    <input type="range" id="angle-slider" min="0" max="180" value="90" class="slider">
+                    <div class="slider-labels">
+                        <span>0°</span>
+                        <span>90°</span>
+                        <span>180°</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="speed-slider">
+                        <span class="icon">⚡</span>
+                        ความเร็ว (Speed)
+                        <span class="value-display" id="speed-value">50%</span>
+                    </label>
+                    <input type="range" id="speed-slider" min="0" max="100" value="50" class="slider">
+                    <div class="slider-labels">
+                        <span>0%</span>
+                        <span>50%</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-apply" id="apply-btn">
+                    <span class="icon">✅</span>
+                    ใช้กับการตั้งค่า
+                </button>
+            </div>
+        </section>
+
+        <!-- Mode Selection Section -->
+        <section class="control-section">
+            <h2>🎮 โหมดการทำงาน</h2>
+            <div class="mode-section">
+                <button class="btn btn-primary btn-large" id="mode-select-btn">
+                    <span class="icon">⚙️</span>
+                    เลือกโหมด
+                </button>
+                <div class="mode-info" id="mode-info">
+                    <p>ยังไม่ได้เลือกโหมด</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Camera Control Section -->
+        <section class="control-section">
+            <h2>📷 ควบคุมผ่านกล้อง</h2>
+            <div class="camera-section">
+                <button class="btn btn-primary btn-large" id="camera-control-btn">
+                    <span class="icon">📷</span>
+                    ควบคุมผ่านกล้อง
+                </button>
+            </div>
+        </section>
+
+        <!-- Start/Stop Buttons -->
+        <div class="start-section">
+            <button class="btn btn-start" id="start-btn" disabled>
+                <span class="icon">🚀</span>
+                เริ่มทำงาน
+            </button>
+            <button class="btn btn-stop" id="stop-btn" disabled>
+                <span class="icon">⏹️</span>
+                หยุดทำงาน
+            </button>
+        </div>
+    </div>
+
+    <!-- Mode Selection Popup -->
+    <div class="popup-overlay" id="popup-overlay">
+        <div class="popup-container">
+            <div class="popup-header">
+                <h2>เลือกโหมดการทำงาน</h2>
+                <button class="close-btn" id="close-popup">&times;</button>
+            </div>
+            <div class="popup-content">
+                <div class="mode-options">
+                    <div class="mode-card" data-mode="1">
+                        <div class="mode-number">1</div>
+                        <div class="mode-title">โหมด 1</div>
+                        <div class="mode-desc">วิ่งไปด้านหน้า → ถอยหลัง</div>
+                    </div>
+                    <div class="mode-card" data-mode="2">
+                        <div class="mode-number">2</div>
+                        <div class="mode-title">โหมด 2</div>
+                        <div class="mode-desc">รอการตั้งค่า</div>
+                    </div>
+                    <div class="mode-card" data-mode="3">
+                        <div class="mode-number">3</div>
+                        <div class="mode-title">โหมด 3</div>
+                        <div class="mode-desc">รอการตั้งค่า</div>
+                    </div>
+                    <div class="mode-card" data-mode="4">
+                        <div class="mode-number">4</div>
+                        <div class="mode-title">โหมด 4</div>
+                        <div class="mode-desc">รอการตั้งค่า</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode Settings Popup -->
+    <div class="popup-overlay" id="settings-popup-overlay">
+        <div class="popup-container">
+            <div class="popup-header">
+                <h2>ตั้งค่าโหมด <span id="settings-mode-number">1</span></h2>
+                <button class="close-btn" id="close-settings-popup">&times;</button>
+            </div>
+            <div class="popup-content">
+                <div class="settings-form" id="settings-form">
+                    <div class="form-group" id="mode1-settings">
+                        <div class="form-group">
+                            <label for="forward-duration">
+                                <span class="icon">⏱️</span>
+                                เวลาวิ่งไปด้านหน้า (วินาที)
+                            </label>
+                            <input type="number" id="forward-duration" min="1" max="10" value="3" class="number-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="backward-duration">
+                                <span class="icon">⏱️</span>
+                                เวลาถอยหลัง (วินาที)
+                            </label>
+                            <input type="number" id="backward-duration" min="1" max="10" value="3" class="number-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="sets-count">
+                            <span class="icon">🔢</span>
+                            จำนวนเซ็ท (รอบ)
+                        </label>
+                        <input type="number" id="sets-count" min="1" max="20" value="1" class="number-input">
+                    </div>
+                    <button class="btn btn-save" id="save-settings-btn">
+                        <span class="icon">💾</span>
+                        บันทึกการตั้งค่า
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Control Popup -->
+    <div class="popup-overlay" id="camera-popup-overlay">
+        <div class="popup-container camera-popup">
+            <div class="popup-header">
+                <h2>📷 ควบคุมผ่านกล้อง</h2>
+                <button class="close-btn" id="close-camera-popup">&times;</button>
+            </div>
+            <div class="popup-content">
+                <div class="camera-settings-form">
+                    <div class="form-group">
+                        <label for="countdown-duration">
+                            <span class="icon">⏱️</span>
+                            เวลานับถอยหลัง (วินาที)
+                        </label>
+                        <input type="number" id="countdown-duration" min="1" max="10" value="3" class="number-input">
+                    </div>
+                    <button class="btn btn-camera-toggle" id="toggle-camera-btn">
+                        <span class="icon">📹</span>
+                        เปิดกล้อง
+                    </button>
+                </div>
+                
+                <div class="camera-container" id="camera-container" style="display: none;">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <div class="camera-status" id="camera-status">
+                        <div class="status-text" id="status-text">พร้อมตรวจจับนิ้ว</div>
+                        <div class="countdown-display" id="countdown-display"></div>
+                        <div class="finger-count-display" id="finger-count-display">0 นิ้ว</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MediaPipe Hands - โหลดผ่าน script tag โดยตรง -->
+     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
